@@ -21,6 +21,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file(System.getProperty("user.home") + "/.android/REDACTED_ALIAS.keystore")
+            storePassword = "spellveda123"
+            keyAlias = "spellveda"
+            keyPassword = "spellveda123"
+        }
+    }
+
     buildTypes {
         release {
             vcsInfo {
@@ -29,6 +38,7 @@ android {
             optimization {
                 enable = false
             }
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

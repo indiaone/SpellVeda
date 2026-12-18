@@ -61,14 +61,24 @@ class QuizViewModel(
                 val appMode = userPreferences.appModeFlow.first()
                 val isLearningMode = appMode == AppMode.LEARNING
                 val words = repository.getRandomWordsByCategory(category, questionsCount)
+                // Reset all session state so a new quiz always starts fresh,
+                // even if this ViewModel instance is reused from a previous session.
+                historyRecorded = false
                 _uiState.value = _uiState.value.copy(
-                    words = words, 
+                    words = words,
                     isLoading = false,
                     appMode = appMode,
                     // In learning mode, show definition and usage by default
                     showDefinition = isLearningMode,
                     showUsage = isLearningMode,
-                    category = category
+                    category = category,
+                    currentIndex = 0,
+                    correctCount = 0,
+                    wrongCount = 0,
+                    userInput = "",
+                    feedback = null,
+                    isCorrect = null,
+                    isFinished = false
                 )
                 if (words.isNotEmpty() && isTtsInitialized) {
                     speakWord(words[0].word)
@@ -77,6 +87,29 @@ class QuizViewModel(
                 _uiState.value = _uiState.value.copy(isLoading = false, feedback = "Error loading words: ${e.message}")
             }
         }
+    }
+
+    /// Resets all quiz state to initial values. Call this when the user abandons
+    /// a quiz mid-session so the next quiz starts from a clean slate.
+    fun quitQuiz() {
+        historyRecorded = false
+        _uiState.value = _uiState.value.copy(
+            currentIndex = 0,
+            correctCount = 0,
+            wrongCount = 0,
+            userInput = "",
+            feedback = null,
+            isCorrect = null,
+            isFinished = false
+        )
+    }
+
+    /// Restarts the quiz: resets all state and reloads a fresh set of words.
+    /// Call this whenever the quiz screen is entered to guarantee a clean session
+    /// even if the ViewModel instance is being reused.
+    fun restartQuiz() {
+        historyRecorded = false
+        loadQuizWords()
     }
 
     override fun onInit(status: Int) {

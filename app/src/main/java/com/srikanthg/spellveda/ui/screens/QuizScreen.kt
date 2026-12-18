@@ -45,6 +45,12 @@ fun QuizScreen(
     val context = LocalContext.current
     var showExitDialog by remember { mutableStateOf(false) }
 
+    // Always restart the quiz with a fresh state when entering this screen,
+    // even if the ViewModel instance is reused from a previous session.
+    LaunchedEffect(Unit) {
+        viewModel.restartQuiz()
+    }
+
     if (uiState.isFinished) {
         QuizSummaryScreen(
             uiState = uiState,
@@ -54,7 +60,8 @@ fun QuizScreen(
         )
     } else {
         BackHandler {
-            showExitDialog = true
+            // Dismiss the exit dialog if it's showing, otherwise show it.
+            showExitDialog = !showExitDialog
         }
 
         if (showExitDialog) {
@@ -63,7 +70,7 @@ fun QuizScreen(
                 title = { Text("Exit Quiz") },
                 text = { Text("Are you sure you want to end the quiz? Your progress will not be saved.") },
                 confirmButton = {
-                    TextButton(onClick = onBack) {
+                    TextButton(onClick = { viewModel.quitQuiz(); onBack() }) {
                         Text("End Quiz")
                     }
                 },
