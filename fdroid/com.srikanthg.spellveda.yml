@@ -7,8 +7,6 @@ IssueTracker: https://github.com/indiaone/SpellVeda/issues
 AutoName: SpellVeda
 RepoType: git
 Repo: https://github.com/indiaone/SpellVeda
-Binaries: 
-  https://github.com/indiaone/SpellVeda/releases/download/v%v/SpellVeda-%v-release.apk
 Builds:
   - versionName: 0.2.1
     versionCode: 3
@@ -57,8 +55,14 @@ Builds:
     gradle:
       - yes
 
-AllowedAPKSigningKeys: d73497396389fb7b4bdc272777ec94b4448a79579043f525f5549e800f79237a
+  - versionName: 0.3.5
+    versionCode: 9
+    commit: 5afeb232406148072634fdb1c5adbd2cd9693f1f
+    subdir: app
+    gradle:
+      - yes
+
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.3.4
-CurrentVersionCode: 8
+CurrentVersion: 0.3.5
+CurrentVersionCode: 9
