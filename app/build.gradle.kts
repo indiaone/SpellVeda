@@ -23,10 +23,10 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(System.getProperty("user.home") + "/.android/REDACTED_ALIAS.keystore")
-            storePassword = "spellveda123"
-            keyAlias = "spellveda"
-            keyPassword = "spellveda123"
+            storeFile = file("/home/srikanth/Downloads/REDACTED_ALIAS.jks")
+            storePassword = "REDACTED"
+            keyAlias = "REDACTED_ALIAS"
+            keyPassword = "REDACTED"
         }
     }
 
