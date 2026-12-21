@@ -25,17 +25,16 @@ android {
         create("release") {
             val keystorePath = project.findProperty("keystorePath") as? String
                 ?: System.getProperty("user.home") + "/.android/REDACTED_ALIAS.keystore"
-            val storePassword = project.findProperty("keystorePassword") as? String
-                ?: "REDACTED"
-            val keyAlias = project.findProperty("keyAlias") as? String
-                ?: "REDACTED_ALIAS"
-            val keyPassword = project.findProperty("keyPassword") as? String
-                ?: "REDACTED"
-
-            storeFile = file(keystorePath)
-            storePassword = storePassword
-            keyAlias = keyAlias
-            keyPassword = keyPassword
+            val keystoreFile = file(keystorePath)
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                storePassword = project.findProperty("keystorePassword") as? String
+                    ?: "REDACTED"
+                keyAlias = project.findProperty("keyAlias") as? String
+                    ?: "REDACTED_ALIAS"
+                keyPassword = project.findProperty("keyPassword") as? String
+                    ?: "REDACTED"
+            }
         }
     }
 
