@@ -4,12 +4,15 @@ on:
   push:
     tags:
       - 'v*'
+    branches:
+      - master
   workflow_dispatch:
     inputs:
       tag:
         description: 'Existing tag to build or update'
         required: false
         type: string
+        default: ''
 
 permissions:
   contents: write
