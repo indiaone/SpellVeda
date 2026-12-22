@@ -12,8 +12,8 @@ abstract class SpellingBeeDatabase : RoomDatabase() {
 
     companion object {
         private val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
-            override fun migrate(database: androidx.sqlite.db.SupportSQLiteDatabase) {
-                database.execSQL(
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL(
                     """
                     CREATE TABLE IF NOT EXISTS session_history (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -41,7 +41,7 @@ abstract class SpellingBeeDatabase : RoomDatabase() {
                 )
                     .createFromAsset("words.db")
                     .addMigrations(MIGRATION_1_2)
-                    .fallbackToDestructiveMigration()
+                    .fallbackToDestructiveMigration(true)
                     .build()
                 INSTANCE = instance
                 instance

@@ -133,7 +133,7 @@ fun SettingsScreen(
                                 readOnly = true,
                                 label = { Text("Select Voice") },
                                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                                modifier = Modifier.menuAnchor(),
+                                modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable),
                                 colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors()
                             )
 

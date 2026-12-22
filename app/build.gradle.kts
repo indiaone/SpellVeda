@@ -23,7 +23,8 @@ android {
 
     signingConfigs {
         create("release") {
-            val keystorePath = project.findProperty("keystorePath") as? String
+            val keystorePath = (project.findProperty("keystorePath") as? String)
+                ?.takeIf { it.isNotBlank() }
             if (keystorePath != null) {
                 val keystoreFile = file(keystorePath)
                 if (keystoreFile.exists()) {
@@ -44,7 +45,12 @@ android {
             optimization {
                 enable = false
             }
-            signingConfig = signingConfigs.getByName("release")
+            // Leave the release build unsigned when no keystore is configured
+            // (CI without signing secrets, F-Droid source builds).
+            val releaseSigningConfig = signingConfigs.getByName("release")
+            if (releaseSigningConfig.storeFile != null) {
+                signingConfig = releaseSigningConfig
+            }
         }
     }
     compileOptions {
