@@ -24,16 +24,14 @@ android {
     signingConfigs {
         create("release") {
             val keystorePath = project.findProperty("keystorePath") as? String
-                ?: System.getProperty("user.home") + "/.android/REDACTED_ALIAS.keystore"
-            val keystoreFile = file(keystorePath)
-            if (keystoreFile.exists()) {
-                storeFile = keystoreFile
-                storePassword = project.findProperty("keystorePassword") as? String
-                    ?: "REDACTED"
-                keyAlias = project.findProperty("keyAlias") as? String
-                    ?: "REDACTED_ALIAS"
-                keyPassword = project.findProperty("keyPassword") as? String
-                    ?: "REDACTED"
+            if (keystorePath != null) {
+                val keystoreFile = file(keystorePath)
+                if (keystoreFile.exists()) {
+                    storeFile = keystoreFile
+                    storePassword = project.findProperty("keystorePassword") as? String ?: ""
+                    keyAlias = project.findProperty("keyAlias") as? String ?: ""
+                    keyPassword = project.findProperty("keyPassword") as? String ?: ""
+                }
             }
         }
     }
