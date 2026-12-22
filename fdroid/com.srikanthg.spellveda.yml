@@ -11,7 +11,7 @@ Builds:
   - versionName: 0.2.1
     versionCode: 3
     disable: Historical release; source build does not match the upstream binary
-    commit: a95368ee4536b6d77dbb7e13e01af6dfb6698240
+    commit: 0c5564d1ccfb74f19e48880baab56cb56b27543a
     subdir: app
     gradle:
       - yes
@@ -19,7 +19,7 @@ Builds:
   - versionName: 0.3.0
     versionCode: 4
     disable: Historical release; source build does not match the upstream binary
-    commit: c346ecf48c33e1b2eb9b5415bbe083c0c242358b
+    commit: 26622b7d618b71d11a76b03ce9cf9a4be38307f2
     subdir: app
     gradle:
       - yes
@@ -27,7 +27,7 @@ Builds:
   - versionName: 0.3.1
     versionCode: 5
     disable: Historical release; source build was signed with incompatible build-tools
-    commit: 74c9e5d65c1aec079da48dfd1007d2a40391605e
+    commit: 2adb700690f0d64670577998382d9471e8284250
     subdir: app
     gradle:
       - yes
@@ -35,7 +35,7 @@ Builds:
   - versionName: 0.3.2
     versionCode: 6
     disable: Superseded by reproducibility-fixed release 0.3.3
-    commit: c83c9878a76fcc32bd1848252d9d0773926f979f
+    commit: 45afe26091751b2865a36415015be4666e71ba74
     subdir: app
     gradle:
       - yes
@@ -43,21 +43,21 @@ Builds:
   - versionName: 0.3.3
     versionCode: 7
     disable: Superseded by release 0.3.4 containing the updated words database
-    commit: 9e626436e0c5cc7bb084e797624a4fa727acf903
+    commit: ea0ff7e1bae051b0cfd59a6af1f6b7099d90078a
     subdir: app
     gradle:
       - yes
 
   - versionName: 0.3.4
     versionCode: 8
-    commit: ee148c85d427fe88b9fedc2064e2f1197ea0248f
+    commit: 981765381beb73f053dd890aedd4e9fe6e181ef3
     subdir: app
     gradle:
       - yes
 
   - versionName: 0.3.5
     versionCode: 9
-    commit: 5afeb232406148072634fdb1c5adbd2cd9693f1f
+    commit: ca6ecc6c151efd7ef076171143f6243874e6a4c8
     subdir: app
     gradle:
       - yes
